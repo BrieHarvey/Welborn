@@ -17,14 +17,5 @@
     "run_worker_first": ["/api/*"]
   },
 
-  // Lets the Worker send the appointment emails through Cloudflare Email
-  // Service. Setup steps are in the README under "Appointment form".
-  "send_email": [
-    {
-      "name": "EMAIL",
-      "remote": true
-    }
-  ],
-
   "observability": { "enabled": true }
 }
