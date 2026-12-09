@@ -3,32 +3,33 @@
  * ---------------------------------------------------------------------------
  * Receives the appointment request form and emails it to the office.
  *
- * This is a Cloudflare Pages Function. It deploys automatically with the site —
- * there is no separate server to run.
+ * Called from worker/index.js. It deploys with the site, so there is no
+ * separate server to run.
+ *
+ * Email is sent with Cloudflare Email Service through the EMAIL binding set up
+ * in wrangler.jsonc. No API key is needed. Two things must be done once in the
+ * Cloudflare dashboard (step by step in the README under "Appointment form"):
+ *
+ *   1. Onboard welbornorthopedics.com under Email Service > Email Sending, so
+ *      the site may send from website@welbornorthopedics.com.
+ *   2. Add the office inbox under Email Service > Email Routing > Destination
+ *      Addresses and click the link in the verification email.
  *
  * Requests are delivered to `appointmentInbox` in src/data/site.js. Change the
  * address there; nothing in this file needs editing.
  *
- * One environment variable must be set in the Cloudflare dashboard before
- * anything can actually be sent:
+ * Optional environment variables:
+ *   NOTIFY_EMAIL   overrides `appointmentInbox`
+ *   MAIL_FROM      the "from" address. Defaults to
+ *                  website@welbornorthopedics.com
  *
- *   RESEND_API_KEY   an API key from resend.com
- *
- * Optional:
- *   NOTIFY_EMAIL     overrides `appointmentInbox` — handy for pointing a
- *                    staging deploy at a different inbox
- *   MAIL_FROM        the "from" address, which must be on a domain verified
- *                    with Resend. Defaults to website@welbornorthopedics.com
- *
- * Until RESEND_API_KEY is set, the endpoint returns a clear message asking the
- * visitor to call the office. It never pretends to have delivered a message it
- * did not deliver.
- *
- * Full setup instructions are in the README under "Appointment form".
+ * If sending fails for any reason, the visitor is told plainly and asked to
+ * call the office. It never pretends to have delivered a message it did not
+ * deliver.
  * ---------------------------------------------------------------------------
  */
 
-import { appointmentInbox } from '../../src/data/site.js';
+import { appointmentInbox } from '../src/data/site.js';
 
 const FIELDS = [
   ['firstName', 'First name', 80],
@@ -38,6 +39,7 @@ const FIELDS = [
   ['contactMethod', 'Preferred contact', 40],
   ['location', 'Preferred office', 80],
   ['reason', 'Reason for visit', 120],
+  ['patientType', 'New or returning', 40],
   ['message', 'Message', 1000],
 ];
 
@@ -101,7 +103,7 @@ function respond(request, status, message, { ok = status < 400 } = {}) {
   });
 }
 
-export async function onRequestPost({ request, env }) {
+async function onPost(request, env) {
   let form;
   try {
     form = await request.formData();
@@ -136,12 +138,15 @@ export async function onRequestPost({ request, env }) {
     );
   }
 
-  const apiKey = env.RESEND_API_KEY;
-  const notify = env.NOTIFY_EMAIL || appointmentInbox;
+  const notify = (env.NOTIFY_EMAIL || appointmentInbox || '')
+    .split(',')
+    .map((address) => address.trim())
+    .filter(Boolean);
 
   // Honest failure: if delivery is not configured, say so rather than
   // showing a confirmation for a message that went nowhere.
-  if (!apiKey || !notify) {
+  if (!env.EMAIL || notify.length === 0) {
+    console.error('Appointment form: EMAIL binding or inbox address is missing');
     return respond(
       request,
       503,
@@ -175,33 +180,16 @@ ${FIELDS.filter(([key]) => data[key])
 </table>`;
 
   try {
-    const response = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: {
-        authorization: `Bearer ${apiKey}`,
-        'content-type': 'application/json',
-      },
-      body: JSON.stringify({
-        from: `Welborn Orthopedics Website <${from}>`,
-        to: notify.split(',').map((address) => address.trim()),
-        reply_to: data.email,
-        subject: `Appointment request — ${name}`,
-        text,
-        html,
-      }),
+    await env.EMAIL.send({
+      from: { name: 'Welborn Orthopedics Website', email: from },
+      to: notify,
+      replyTo: data.email,
+      subject: `Appointment request — ${name}`,
+      text,
+      html,
     });
-
-    if (!response.ok) {
-      console.error('Resend error', response.status, await response.text());
-      return respond(
-        request,
-        502,
-        'Your request could not be delivered just now.',
-        { ok: false }
-      );
-    }
   } catch (error) {
-    console.error('Resend request failed', error);
+    console.error('Appointment email failed', error?.code, error?.message);
     return respond(request, 502, 'Your request could not be delivered just now.', {
       ok: false,
     });
@@ -214,16 +202,14 @@ ${FIELDS.filter(([key]) => data[key])
   );
 }
 
-/** This endpoint only accepts POST — everything else gets a clear answer. */
-const methodNotAllowed = () =>
-  new Response('Method Not Allowed', {
+/** Entry point, called from worker/index.js. Only POST sends anything. */
+export async function handleAppointment(request, env) {
+  if (request.method === 'POST') return onPost(request, env);
+  if (request.method === 'OPTIONS') {
+    return new Response(null, { status: 204, headers: { allow: 'POST, OPTIONS' } });
+  }
+  return new Response('Method Not Allowed', {
     status: 405,
     headers: { allow: 'POST, OPTIONS' },
   });
-
-export const onRequestGet = methodNotAllowed;
-export const onRequestPut = methodNotAllowed;
-export const onRequestDelete = methodNotAllowed;
-
-export const onRequestOptions = () =>
-  new Response(null, { status: 204, headers: { allow: 'POST, OPTIONS' } });
+}

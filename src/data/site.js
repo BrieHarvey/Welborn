@@ -107,10 +107,10 @@ export const primaryCta = {
 //  the submission. Two supported options, explained fully in the README:
 //
 //  1. LEAVE THIS AS IS ("/api/appointment"). The form posts to the Cloudflare
-//     Pages Function included in this repo at `functions/api/appointment.js`.
-//     Add RESEND_API_KEY and NOTIFY_EMAIL in the Cloudflare Pages dashboard and
-//     requests are emailed to the office. Until those are set, the form tells
-//     the visitor to call the office instead of silently losing the message.
+//     Worker included in this repo at `worker/appointment.js`, which emails it
+//     to the office through Cloudflare Email Service. If sending is not set
+//     up, the form tells the visitor to call the office instead of silently
+//     losing the message.
 //
 //  2. Paste a form-service endpoint here instead (Formspree, Web3Forms, etc.)
 //     e.g. formEndpoint: 'https://formspree.io/f/xxxxxxxx'
@@ -122,10 +122,13 @@ export const formEndpoint = '/api/appointment';
 //  WHERE APPOINTMENT REQUESTS ARE DELIVERED
 // ---------------------------------------------------------------------------
 //  The inbox that receives submissions from the appointment form. Change it
-//  here and the Pages Function picks it up on the next deploy.
+//  here and the Worker picks it up on the next deploy.
 //
 //  Several addresses are allowed — separate them with commas:
 //    appointmentInbox: 'one@example.com, two@example.com'
+//
+//  Every address here must be verified in Cloudflare first (Email Service >
+//  Email Routing > Destination Addresses), or sending to it will fail.
 //
 //  Setting NOTIFY_EMAIL in the Cloudflare dashboard overrides this, which is
 //  useful for pointing a staging deploy somewhere else.
@@ -134,7 +137,7 @@ export const formEndpoint = '/api/appointment';
 //  the address patients see is `practice.email` at the top of this file.
 // ---------------------------------------------------------------------------
 
-export const appointmentInbox = 'welbornappointments@gmail.com';
+export const appointmentInbox = 'office@welbornortho.com';
 
 // ---------------------------------------------------------------------------
 //  LEGAL / FOOTER

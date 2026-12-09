@@ -108,16 +108,18 @@ Cloudflare issues the HTTPS certificate automatically.
 ## Appointment form
 
 A purely static website cannot send email on its own — something has to receive
-the submission. This project ships with a small Cloudflare Pages Function at
-`functions/api/appointment.js` that does it. It deploys with the site; there is
-no separate server to run or pay for.
+the submission. The site runs as a Cloudflare Worker (settings in
+`wrangler.jsonc`). Every page is served straight from `dist/`, except the form,
+which posts to `/api/appointment`. That address is handled by
+`worker/appointment.js`, which emails the request to the office using
+Cloudflare Email Service. There is no separate server and no API key.
 
 ### Where requests are delivered
 
 The inbox is `appointmentInbox` in `src/data/site.js`:
 
 ```js
-export const appointmentInbox = 'welbornappointments@gmail.com';
+export const appointmentInbox = 'office@welbornortho.com';
 ```
 
 Change that line and redeploy. Several addresses work too — separate them with
@@ -125,32 +127,43 @@ commas. This address is only ever used server-side; it is never printed on the
 website. The address patients see is `practice.email`, near the top of the same
 file.
 
-### The one thing that must be set in Cloudflare
+### The two things that must be done once in Cloudflare
 
-**The form still cannot send anything until an API key is added.** In the
-Cloudflare Pages project, under **Settings → Environment variables**, add:
+**1. Let the site send email from welbornorthopedics.com.**
 
-| Variable         | Value                                                          |
-| ---------------- | -------------------------------------------------------------- |
-| `RESEND_API_KEY` | An API key from [resend.com](https://resend.com) (the free tier is enough) |
-| `NOTIFY_EMAIL`   | *(optional)* overrides `appointmentInbox` — useful for pointing a staging deploy at a different inbox |
-| `MAIL_FROM`      | *(optional)* the "from" address. Defaults to `website@welbornorthopedics.com` |
+1. In the Cloudflare dashboard, open **Compute → Email Service → Email Sending**.
+2. Click **Onboard Domain**, choose `welbornorthopedics.com`, and click **Done**.
+   Cloudflare adds the DNS records it needs by itself.
 
-**A Gmail address can receive requests but cannot send them.** Resend — like
-every other mail service — will only send *from* a domain you have verified,
-which is what keeps the messages out of spam folders. So `MAIL_FROM` has to be
-something like `website@welbornorthopedics.com`, and `welbornorthopedics.com` has to be
-verified in the Resend dashboard by adding a few DNS records; their setup page
-walks through it. The delivery address is unaffected by any of this — Gmail,
-Outlook or anything else is fine on the receiving end.
+**2. Verify the office inbox.** On the free plan, Cloudflare only delivers to
+addresses that have been confirmed.
 
-**Until `RESEND_API_KEY` is set**, the form does not pretend to work: it tells
-the visitor that online requests are not enabled yet and asks them to call the
-office. It never shows a confirmation for a message that went nowhere.
+1. Open **Compute → Email Service → Email Routing → Destination Addresses**.
+2. Type `office@welbornortho.com` and add it.
+3. Someone with access to that inbox opens the email from Cloudflare and clicks
+   **Verify email address**.
+
+If the inbox address in `src/data/site.js` changes, the new address must be
+verified the same way.
+
+Optional settings, under the Worker's **Settings → Variables and Secrets**:
+
+| Variable       | Value                                                          |
+| -------------- | -------------------------------------------------------------- |
+| `NOTIFY_EMAIL` | overrides `appointmentInbox` — useful for testing with a different inbox (it must be verified too) |
+| `MAIL_FROM`    | the "from" address. Defaults to `website@welbornorthopedics.com` and must be on the onboarded domain |
+
+Replies to a request go straight to the patient, because the email's reply-to
+is set to the address they typed.
+
+**Until both steps are done**, the form does not pretend to work: it tells
+the visitor the request could not be delivered and asks them to call the
+office. It never shows a confirmation for a message that went nowhere. Errors
+appear in the Worker's **Logs** tab in Cloudflare.
 
 **Prefer a hosted form service instead?** Set `formEndpoint` in
 `src/data/site.js` to a Formspree or Web3Forms endpoint and the form posts there
-instead. The Pages Function is then unused and can be deleted.
+instead. The `worker/` folder is then unused.
 
 ### What the form deliberately does not do
 
@@ -445,8 +458,10 @@ a placeholder pretending to be a credential.
 
 ```
 ├── astro.config.mjs           Site URL and build configuration
-├── functions/
-│   └── api/appointment.js     Receives the appointment form (Cloudflare Pages Function)
+├── wrangler.jsonc             Cloudflare Worker settings (name, site files, email sending)
+├── worker/
+│   ├── index.js               Cloudflare Worker: serves the site, sends /api/* to the form handler
+│   └── appointment.js         Receives the appointment form and emails it to the office
 ├── public/                    Files served as-is
 │   ├── favicon.svg            Browser tab icon
 │   ├── og-image.png           Social sharing card
