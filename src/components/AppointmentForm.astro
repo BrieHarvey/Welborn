@@ -182,10 +182,12 @@ const reasons = [
       </div>
     </div>
 
-    {/* Spam trap — hidden from people, tempting to bots. */}
+    {/* Spam trap — hidden from people, tempting to bots. Its name and label
+        are deliberately meaningless: a field called "Company" was being filled
+        in by browser autofill, which made real requests look like spam. */}
     <div class="hp" aria-hidden="true">
-      <label for="company">Company</label>
-      <input type="text" id="company" name="company" tabindex="-1" autocomplete="off" />
+      <label for="hp_check">Leave this field empty</label>
+      <input type="text" id="hp_check" name="hp_check" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" />
     </div>
 
     <div class="apt__submit">
