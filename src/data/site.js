@@ -23,7 +23,7 @@ export const practice = {
   // Digits only — used for click-to-call links on mobile. Keep the +1.
   phoneHref: '+15107244600',
   fax: '(510) 964-0607',
-  email: 'hwelbornortho@gmail.com',
+  email: 'office@welbornortho.com',
 };
 
 // ---------------------------------------------------------------------------
