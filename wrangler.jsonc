@@ -1,0 +1,30 @@
+// Cloudflare Worker settings for welbornorthopedics.com.
+// Cloudflare reads this file on every deploy. The name must stay "welborn",
+// because that is the name of the Worker in the Cloudflare dashboard.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "welborn",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+
+  // The website itself: the pages Astro builds into dist/.
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // Only the form address goes through worker/index.js. Every other page is
+    // served straight from dist/.
+    "run_worker_first": ["/api/*"]
+  },
+
+  // Lets the Worker send the appointment emails through Cloudflare Email
+  // Service. Setup steps are in the README under "Appointment form".
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "remote": true
+    }
+  ],
+
+  "observability": { "enabled": true }
+}
