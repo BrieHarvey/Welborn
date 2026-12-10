@@ -361,34 +361,24 @@ const reasons = [
   .radio-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.6rem;
+    gap: 0.5rem 1.75rem;
   }
 
+  /* Plain radio buttons with a label, no outline around each option. The
+     row keeps a comfortable height so the options are still easy to tap. */
   .radio {
     display: inline-flex;
     align-items: center;
     gap: 0.55rem;
-    padding: 0.65rem 1.05rem;
-    min-height: 46px;
-    background: var(--surface);
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius-pill);
+    min-height: 44px;
     font-size: var(--step-small);
     font-weight: 500;
     color: var(--ink-2);
     cursor: pointer;
-    transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
-  }
-
-  .radio:hover {
-    border-color: var(--accent-tint-2);
   }
 
   .radio:has(input:checked) {
-    border-color: var(--accent);
-    background: var(--accent-tint);
     color: var(--accent-deep);
-    font-weight: 600;
   }
 
   .radio input,
