@@ -119,7 +119,7 @@ Cloudflare Email Service. There is no separate server and no API key.
 The inbox is `appointmentInbox` in `src/data/site.js`:
 
 ```js
-export const appointmentInbox = 'office@welbornortho.com';
+export const appointmentInbox = 'hwelbornortho@gmail.com';
 ```
 
 Change that line and redeploy. Several addresses work too — separate them with
@@ -139,7 +139,7 @@ file.
 addresses that have been confirmed.
 
 1. Open **Compute → Email Service → Email Routing → Destination Addresses**.
-2. Type `office@welbornortho.com` and add it.
+2. Type `hwelbornortho@gmail.com` and add it.
 3. Someone with access to that inbox opens the email from Cloudflare and clicks
    **Verify email address**.
 

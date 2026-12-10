@@ -23,7 +23,7 @@ export const practice = {
   // Digits only — used for click-to-call links on mobile. Keep the +1.
   phoneHref: '+15107244600',
   fax: '(510) 964-0607',
-  email: 'office@welbornortho.com',
+  email: 'hwelbornortho@gmail.com',
 };
 
 // ---------------------------------------------------------------------------
@@ -137,7 +137,7 @@ export const formEndpoint = '/api/appointment';
 //  the address patients see is `practice.email` at the top of this file.
 // ---------------------------------------------------------------------------
 
-export const appointmentInbox = 'office@welbornortho.com';
+export const appointmentInbox = 'hwelbornortho@gmail.com';
 
 // ---------------------------------------------------------------------------
 //  LEGAL / FOOTER
