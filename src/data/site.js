@@ -137,7 +137,7 @@ export const formEndpoint = '/api/appointment';
 //  the address patients see is `practice.email` at the top of this file.
 // ---------------------------------------------------------------------------
 
-export const appointmentInbox = 'office@welbornortho.com';
+export const appointmentInbox = 'hwelbornortho@gmail.com';
 
 // ---------------------------------------------------------------------------
 //  LEGAL / FOOTER
