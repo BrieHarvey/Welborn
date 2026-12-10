@@ -112,7 +112,8 @@ async function onPost(request, env) {
   }
 
   // Spam trap: a real person never fills in a field they cannot see.
-  if ((form.get('company') || '').toString().trim() !== '') {
+  if ((form.get('hp_check') || '').toString().trim() !== '') {
+    console.warn('Appointment form: spam trap filled in, request not emailed');
     return respond(request, 200, 'Thank you — your request has been sent.');
   }
 
@@ -180,7 +181,7 @@ ${FIELDS.filter(([key]) => data[key])
 </table>`;
 
   try {
-    await env.EMAIL.send({
+    const result = await env.EMAIL.send({
       from: { name: 'Welborn Orthopedics Website', email: from },
       to: notify,
       replyTo: data.email,
@@ -188,6 +189,7 @@ ${FIELDS.filter(([key]) => data[key])
       text,
       html,
     });
+    console.log('Appointment email sent', result?.messageId);
   } catch (error) {
     console.error('Appointment email failed', error?.code, error?.message);
     return respond(request, 502, 'Your request could not be delivered just now.', {
