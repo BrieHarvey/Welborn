@@ -178,47 +178,40 @@ emergencies, and directs emergencies to 911.
 
 ---
 
-## Swapping in photography
+## The photography
 
-**There are no photographs on the site yet, and the hero is built for one.**
-The large image area on the right of the homepage hero — and the matching one
-on the About page — is a `PhotoFrame`. While it has no photograph it shows the
-practice artwork with the logo on it. That stand-in is presentable enough to go
-live with, but it is a stand-in: the composition is designed around a real
-photograph of Dr. Welborn and improves markedly with one.
+The photograph of Dr. Welborn appears in three places: the homepage hero, the
+homepage about section, and the About page. All three use `PhotoFrame`.
 
-What to shoot, in priority order:
+**The same photograph is cut to two different shapes.** The frame is a 4:5
+portrait on desktop and phones, but on tablets the hero stacks and the image
+spans the whole column, where a portrait crop would run absurdly tall — so
+there it is a square. Rather than hand one file to the browser and let it crop
+two ways (which pushes a standing figure's face out of frame), each shape is
+cut deliberately:
 
-| Slot | Where it appears | Suggested size | Orientation |
-| ---- | ---------------- | -------------- | ----------- |
-| Dr. Welborn with a patient, or an environmental portrait in the office | homepage hero | 1200 × 1500 | Portrait |
-| Portrait of Dr. Welborn | homepage about section, About page | 1200 × 1500 | Portrait |
+```bash
+pip install pillow
+python3 scripts/build-portrait.py path/to/original.jpg
+```
 
-To add one:
+That writes twelve files into `public/images/` — two crops, three widths each,
+in both WebP and JPEG. The crops were chosen by measuring the original, and the
+measurements are recorded in the script.
 
-1. Save it into `public/images/` — for example `dr-welborn-portrait.jpg`.
-2. Add `src` to the `<PhotoFrame>` tag on the page:
+`src/data/photos.js` describes the set: which file goes with which screen width,
+and the alt text. The pages just pass `photo={drWelbornPortrait}`.
 
-   ```astro
-   <PhotoFrame
-     src="/images/dr-welborn-portrait.jpg"
-     alt="Dr. J. Hearst Welborn, MD in the Pinole office"
-     caption="John Hearst Welborn, MD"
-     captionSub="Orthopaedic Surgery"
-     ratio="4 / 5"
-   />
-   ```
+**To replace the photograph:** run the script on the new original. It keeps the
+same filenames, so nothing else changes. If the new photograph is framed
+differently, adjust the crop fractions at the top of the script — they are
+expressed as percentages of the source, with a comment explaining each.
 
-The stand-in disappears and the photograph takes its place, cropped to the
-frame and lazily loaded. Nothing else changes.
-
-Export as JPEG at around 75–80% quality and keep each file under roughly 300 KB.
-The frame crops to fill, so leave a little room around the subject — on tablet
-the same frame switches to a landscape crop.
-
-Each `<PhotoFrame>` also carries a `note` describing the photograph intended for
-that slot. It is never shown to visitors; it is written into the page source as
-an HTML comment for whoever adds the photography later.
+The largest file is 112 KB and the browser picks the smallest one that suits
+the screen, so the hero stays fast. One honest limit: the original is 1086px
+wide, so on a high-resolution tablet the square crop is served at about 1.4x
+rather than 2x. A larger original would fix that; it is not visible at normal
+viewing distance.
 
 **One layout note if you reuse `PhotoFrame` elsewhere:** it draws a soft brand
 glow that deliberately extends past the frame, so the section containing it

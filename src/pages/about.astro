@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PhotoFrame from '../components/PhotoFrame.astro';
+import { drWelbornPortrait } from '../data/photos.js';
 import SectionHeader from '../components/SectionHeader.astro';
 import CtaSection from '../components/CtaSection.astro';
 import Button from '../components/Button.astro';
@@ -47,8 +48,8 @@ const breadcrumbs = {
 
       <div class="page-hero__media">
         <PhotoFrame
+          photo={drWelbornPortrait}
           alt={about.imageAlt}
-          note="Portrait of Dr. Welborn. Editorial, natural light, portrait orientation, approximately 1200 × 1500."
           caption={practice.doctor.fullName}
           captionSub={practice.doctor.specialty}
           ratio="4 / 5"

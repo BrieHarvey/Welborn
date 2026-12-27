@@ -33,6 +33,20 @@ import Logo from './Logo.astro';
 interface Props {
   /** Path to the photograph. While empty, the branded stand-in is shown. */
   src?: string;
+  /**
+   * An art-directed responsive set, as defined in src/data/photos.js. Takes
+   * precedence over `src`. Each shape of the frame gets its own crop rather
+   * than one file cropped two ways by the browser, so the subject stays framed
+   * at every size.
+   */
+  photo?: {
+    src: string;
+    alt?: string;
+    width: number;
+    height: number;
+    sizes?: string;
+    sources?: { media?: string; type?: string; srcset: string; sizes?: string }[];
+  };
   alt: string;
   /** Description of the intended photograph, for developers. Not displayed. */
   note?: string;
@@ -51,6 +65,7 @@ interface Props {
 
 const {
   src = '',
+  photo,
   alt,
   note = '',
   ratio = '4 / 5',
@@ -65,6 +80,13 @@ const {
 
 const artwork =
   art === 'wide' ? '/images/art-arcs-wide.svg' : '/images/art-arcs-portrait.svg';
+
+// A photo set wins over a bare `src`; either one replaces the stand-in.
+const hasPhoto = Boolean(photo);
+const photoSrc = photo?.src ?? src;
+const photoAlt = photo?.alt ?? alt;
+const photoW = photo?.width ?? width;
+const photoH = photo?.height ?? height;
 ---
 
 <figure class:list={['frame', className]}>
@@ -76,17 +98,28 @@ const artwork =
     {note && <Fragment set:html={`<!-- Photography slot: ${note} -->`} />}
 
     {
-      src ? (
-        <img
-          class="frame__photo"
-          src={src}
-          alt={alt}
-          width={width}
-          height={height}
-          loading={eager ? 'eager' : 'lazy'}
-          decoding={eager ? 'sync' : 'async'}
-          fetchpriority={eager ? 'high' : 'auto'}
-        />
+      hasPhoto || src ? (
+        <picture>
+          {photo?.sources?.map((source) => (
+            <source
+              media={source.media}
+              type={source.type}
+              srcset={source.srcset}
+              sizes={source.sizes ?? photo?.sizes}
+            />
+          ))}
+          <img
+            class="frame__photo"
+            src={photoSrc}
+            alt={photoAlt}
+            width={photoW}
+            height={photoH}
+            sizes={photo?.sizes}
+            loading={eager ? 'eager' : 'lazy'}
+            decoding={eager ? 'sync' : 'async'}
+            fetchpriority={eager ? 'high' : 'auto'}
+          />
+        </picture>
       ) : (
         <div class="frame__standin">
           {/* Between tablet and desktop the frame turns landscape, so the
@@ -157,7 +190,7 @@ const artwork =
     box-shadow: var(--shadow-frame);
   }
 
-  .frame__standin picture {
+  .frame__window picture {
     display: block;
     width: 100%;
     height: 100%;
@@ -218,12 +251,14 @@ const artwork =
     color: var(--ink-3);
   }
 
-  /* Between tablet and desktop the layout stacks, and a portrait crop across
-     the full column would run absurdly tall. A landscape crop reads better and
-     is a perfectly normal shape for a physician photograph. */
+  /* Between tablet and desktop the layout stacks and the frame spans the whole
+     column, where a 4:5 portrait would run absurdly tall. A square is the
+     right shape there, and src/data/photos.js supplies a crop cut to match it
+     exactly — so `object-fit` has nothing left to trim and the face cannot
+     drift out of frame. */
   @media (min-width: 40.0625rem) and (max-width: 62rem) {
     .frame__window {
-      aspect-ratio: 3 / 2;
+      aspect-ratio: 1 / 1;
     }
   }
 

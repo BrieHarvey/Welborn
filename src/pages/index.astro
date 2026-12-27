@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/Button.astro';
 import PhotoFrame from '../components/PhotoFrame.astro';
+import { drWelbornPortrait } from '../data/photos.js';
 import CredentialStrip from '../components/CredentialStrip.astro';
 import CtaSection from '../components/CtaSection.astro';
 import SectionHeader from '../components/SectionHeader.astro';
@@ -49,8 +50,8 @@ const pinole = locations.find((l) => l.id === 'pinole')!;
 
       <div class="hero__media">
         <PhotoFrame
+          photo={drWelbornPortrait}
           alt={hero.imageAlt}
-          note="Hero photograph — Dr. Welborn with a patient, or an environmental portrait in the Pinole office. Portrait orientation, approximately 1200 × 1500. See PhotoFrame.astro."
           caption={practice.doctor.fullName}
           captionSub={practice.doctor.specialty}
           ratio="4 / 5"
@@ -68,8 +69,8 @@ const pinole = locations.find((l) => l.id === 'pinole')!;
     <div class="container about__inner">
       <div class="about__media reveal">
         <PhotoFrame
+          photo={drWelbornPortrait}
           alt={about.imageAlt}
-          note="Portrait of Dr. Welborn. Editorial, natural light, portrait orientation, approximately 1200 × 1500."
           ratio="4 / 5"
         />
         <ul class="about__credentials">
