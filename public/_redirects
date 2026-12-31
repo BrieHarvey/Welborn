@@ -4,3 +4,7 @@
 /forms       /patient-resources#new-patient-forms   301
 /faq         /patient-resources#faq   301
 /appointment /contact#request-an-appointment   301
+
+# The page address moved to the American spelling. Keep the old one working.
+/conditions/orthopaedic-injuries  /conditions/orthopedic-injuries  301
+/conditions/orthopaedic-injuries/ /conditions/orthopedic-injuries  301
