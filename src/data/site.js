@@ -17,7 +17,7 @@ export const practice = {
     // Shorter name used in headings and navigation.
     shortName: 'Dr. J. Hearst Welborn',
     lastNameOnly: 'Dr. Welborn',
-    specialty: 'Orthopaedic Surgery',
+    specialty: 'Orthopedic Surgery',
   },
   phone: '(510) 724-4600',
   // Digits only — used for click-to-call links on mobile. Keep the +1.

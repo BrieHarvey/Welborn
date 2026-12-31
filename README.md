@@ -1,6 +1,6 @@
 # Welborn Orthopedics — Website
 
-The website for Welborn Orthopedics, the private orthopaedic surgery practice of
+The website for Welborn Orthopedics, the private orthopedic surgery practice of
 John Hearst Welborn, MD, in Pinole, California.
 
 Built with [Astro](https://astro.build). It compiles to plain HTML, CSS and a
@@ -34,7 +34,7 @@ Each of those files is commented. Change the text between the quotation marks
 and leave the punctuation around it alone.
 
 > **A note on the homepage copy.** The hero headline, the credentials strip and
-> the "board-certified orthopaedic surgeon" section were written by the practice
+> the "board-certified orthopedic surgeon" section were written by the practice
 > and are reproduced word for word. Please confirm with the practice before
 > rewording them.
 

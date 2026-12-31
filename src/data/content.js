@@ -29,7 +29,7 @@ export const hero = {
 
 //  The practice supplied these four lines:
 //
-//      Board-Certified Orthopaedic Surgeon
+//      Board-Certified Orthopedic Surgeon
 //      30 Years of Experience
 //      4000 surgeries performed
 //      Most insurance & workers' comp accepted
@@ -47,7 +47,7 @@ export const credentials = {
     { figure: '4,000', label: 'Surgeries performed' },
   ],
   /* Set as statements, at reading size. */
-  statements: ['Board-Certified Orthopaedic Surgeon', "Most insurance & workers' comp accepted"],
+  statements: ['Board-Certified Orthopedic Surgeon', "Most insurance & workers' comp accepted"],
 };
 
 // ---------------------------------------------------------------------------
@@ -56,22 +56,22 @@ export const credentials = {
 
 export const about = {
   eyebrow: 'Meet your surgeon',
-  headline: 'Board-Certified Orthopaedic Surgeon',
+  headline: 'Board-Certified Orthopedic Surgeon',
   // The homepage opens with this shorter form of the first paragraph below.
   // The About page uses `paragraphs` as written, with his full name.
   homeIntro:
-    'Dr. Welborn, MD is a private practice orthopaedic surgeon with more than 30 years of experience.',
+    'Dr. Welborn, MD is a private practice orthopedic surgeon with more than 30 years of experience.',
   paragraphs: [
-    'Dr. John Hearst Welborn, MD is a private practice orthopaedic surgeon with more than 30 years of experience.',
+    'Dr. John Hearst Welborn, MD is a private practice orthopedic surgeon with more than 30 years of experience.',
     'He treats a broad range of musculoskeletal conditions, from carpal tunnel syndrome and trigger finger to fractures, rotator cuff injuries, and conditions requiring joint replacement. His surgical experience spans fracture and ligament repair, minimally invasive arthroscopic procedures, and total joint replacement.',
-    'Patients often come to an orthopaedic surgeon at a difficult moment—after an injury, while living with pain, or when facing an important decision about surgery. The road to recovery can be challenging, and having the right surgeon by your side can make a meaningful difference.',
+    'Patients often come to an orthopedic surgeon at a difficult moment—after an injury, while living with pain, or when facing an important decision about surgery. The road to recovery can be challenging, and having the right surgeon by your side can make a meaningful difference.',
     'Dr. Welborn believes exceptional care begins with time and communication. He emphasizes meaningful face-to-face interaction before and after surgery, giving patients the opportunity to ask questions, understand their treatment options, and feel supported throughout their treatment and recovery.',
   ],
   // The link shown at the end of the homepage about section. The hero already
   // offers "About Dr. Welborn", so this one carries the reader forward into the
   // conditions he treats. To point it somewhere else, change both lines.
   link: { label: 'See the conditions Dr. Welborn treats', href: '/conditions-treatments' },
-  imageAlt: 'Portrait of Dr. J. Hearst Welborn, MD, orthopaedic surgeon',
+  imageAlt: 'Portrait of Dr. J. Hearst Welborn, MD, orthopedic surgeon',
 };
 
 // ---------------------------------------------------------------------------

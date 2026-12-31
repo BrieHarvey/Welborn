@@ -724,7 +724,7 @@ export const entries = [
     metaDescription:
       'Treatment of shoulder, arm, elbow, forearm, wrist and hand fractures in Pinole, CA. How alignment and joint involvement guide the treatment plan.',
     intro:
-      'Fractures of the shoulder, upper arm, elbow, forearm, wrist and hand are among the most common orthopaedic injuries. Treatment depends on which bone is broken, whether the fracture extends into a joint, and how well the fragments are aligned.',
+      'Fractures of the shoulder, upper arm, elbow, forearm, wrist and hand are among the most common orthopedic injuries. Treatment depends on which bone is broken, whether the fracture extends into a joint, and how well the fragments are aligned.',
     sections: [
       {
         heading: 'Commonly treated',
@@ -784,14 +784,14 @@ export const entries = [
     slug: 'orthopaedic-injuries',
     type: 'condition',
     region: 'fracture-injury',
-    title: 'Orthopaedic Injuries',
+    title: 'Orthopedic Injuries',
     cardSummary:
       'Sprains, strains, tendon injuries, dislocations, work injuries and sports injuries — many treated without surgery.',
-    metaTitle: 'Orthopaedic Injury Care | Pinole & East Bay',
+    metaTitle: 'Orthopedic Injury Care | Pinole & East Bay',
     metaDescription:
-      'Evaluation of sprains, strains, dislocations, sports injuries and work injuries in Pinole, CA. When an injury should be seen by an orthopaedic surgeon.',
+      'Evaluation of sprains, strains, dislocations, sports injuries and work injuries in Pinole, CA. When an injury should be seen by an orthopedic surgeon.',
     intro:
-      'Not every injury is a fracture. Sprains, strains, tendon injuries, dislocations, work injuries and sports injuries all fall within orthopaedic care, and many of them can be evaluated and treated without surgery.',
+      'Not every injury is a fracture. Sprains, strains, tendon injuries, dislocations, work injuries and sports injuries all fall within orthopedic care, and many of them can be evaluated and treated without surgery.',
     sections: [
       {
         heading: 'Commonly evaluated',
@@ -829,9 +829,9 @@ export const entries = [
     title: 'Second Opinions',
     cardSummary:
       'A review of your diagnosis, imaging and recommended treatment before you commit to a procedure.',
-    metaTitle: 'Orthopaedic Second Opinion | Pinole & East Bay',
+    metaTitle: 'Orthopedic Second Opinion | Pinole & East Bay',
     metaDescription:
-      'Orthopaedic second opinions in Pinole, CA. Have your diagnosis, imaging and recommended surgery reviewed and explained before you decide.',
+      'Orthopedic second opinions in Pinole, CA. Have your diagnosis, imaging and recommended surgery reviewed and explained before you decide.',
     intro:
       'A second opinion is a normal and appropriate part of making a decision about surgery. Patients request one to confirm a diagnosis, to understand the alternatives to a recommended procedure, or simply to hear the explanation in different words before committing.',
     sections: [
