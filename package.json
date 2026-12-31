@@ -2,7 +2,7 @@
   "name": "welborn-orthopedics",
   "version": "1.0.0",
   "private": true,
-  "description": "Website for Welborn Orthopedics — J. Hearst Welborn, MD, orthopaedic surgery, Pinole & Vallejo, California.",
+  "description": "Website for Welborn Orthopedics — J. Hearst Welborn, MD, orthopedic surgery, Pinole & Vallejo, California.",
   "type": "module",
   "scripts": {
     "dev": "astro dev",

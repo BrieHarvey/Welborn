@@ -109,7 +109,7 @@ export const faqs = {
     },
     {
       q: 'Will surgery be recommended at my first visit?',
-      a: 'Usually not. Most orthopaedic problems are treated without surgery, and the first visit is generally about reaching an accurate diagnosis and starting appropriate non-surgical care. When surgery is worth considering, it is discussed as one option among several, with time to ask questions before any decision is made.',
+      a: 'Usually not. Most orthopedic problems are treated without surgery, and the first visit is generally about reaching an accurate diagnosis and starting appropriate non-surgical care. When surgery is worth considering, it is discussed as one option among several, with time to ask questions before any decision is made.',
     },
     {
       q: 'Will I see Dr. Welborn at every visit?',

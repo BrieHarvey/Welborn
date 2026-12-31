@@ -11,7 +11,7 @@
 //
 //  To publish a section, add items to its `items` list, e.g.
 //
-//    { label: 'Residency', value: 'Orthopaedic Surgery, Example University' }
+//    { label: 'Residency', value: 'Orthopedic Surgery, Example University' }
 //
 // ===========================================================================
 
@@ -53,7 +53,7 @@ export const approach = {
   eyebrow: 'Approach to care',
   headline: 'Unhurried conversation, then a clear plan.',
   intro:
-    'An orthopaedic problem is rarely just a diagnosis. It is a job you cannot do, a night of interrupted sleep, a sport you have stopped playing. Understanding that context is part of choosing the right treatment.',
+    'An orthopedic problem is rarely just a diagnosis. It is a job you cannot do, a night of interrupted sleep, a sport you have stopped playing. Understanding that context is part of choosing the right treatment.',
   points: [
     {
       title: 'An accurate diagnosis first',
@@ -61,7 +61,7 @@ export const approach = {
     },
     {
       title: 'Non-surgical options taken seriously',
-      body: 'Most orthopaedic conditions are managed without an operation. Therapy, activity modification, bracing, medication and injections are genuine treatments, not delays before the real one.',
+      body: 'Most orthopedic conditions are managed without an operation. Therapy, activity modification, bracing, medication and injections are genuine treatments, not delays before the real one.',
     },
     {
       title: 'Surgery discussed, not assumed',
