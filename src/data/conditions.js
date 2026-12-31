@@ -781,7 +781,7 @@ export const entries = [
     ],
   },
   {
-    slug: 'orthopaedic-injuries',
+    slug: 'orthopedic-injuries',
     type: 'condition',
     region: 'fracture-injury',
     title: 'Orthopedic Injuries',
