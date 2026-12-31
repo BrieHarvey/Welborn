@@ -45,7 +45,7 @@ export const drWelbornPortrait = {
 };
 
 // The photograph in the homepage "Meet your surgeon" section. Separate files
-// from the portrait above, so the hero and About page are unaffected.
+// from the portrait above, so the hero is unaffected.
 // Cut from a 1448 x 1086 original: portrait x 55-924, square x 0-1086, both
 // full height, keeping his face and both hands in frame. Never upscaled.
 export const drWelbornOffice = {
@@ -60,5 +60,23 @@ export const drWelbornOffice = {
     { media: TABLET, type: 'image/jpeg', srcset: set('office-square', SQUARE_WIDTHS, 'jpg'), sizes: '416px' },
     { type: 'image/webp', srcset: set('office-portrait', [480, 720, 869], 'webp') },
     { type: 'image/jpeg', srcset: set('office-portrait', [480, 720, 869], 'jpg') },
+  ],
+};
+
+// The photograph at the top of the About page. Separate files again, so the
+// two homepage photographs are unaffected. Cut from a 1086 x 1448 original,
+// centered on him: portrait x 176-856, y 275-1125; square x 86-946,
+// y 280-1140. Never upscaled.
+export const drWelbornCoat = {
+  alt: 'Dr. J. Hearst Welborn, MD, in a white lab coat with his arms crossed, in front of anatomy posters',
+  src: '/images/dr-welborn-coat-portrait-680.jpg',
+  width: 680,
+  height: 850,
+  sizes: '(min-width: 62.0625rem) 480px, calc(100vw - 2.5rem)',
+  sources: [
+    { media: TABLET, type: 'image/webp', srcset: set('coat-square', [540, 860], 'webp'), sizes: 'calc(100vw - 3rem)' },
+    { media: TABLET, type: 'image/jpeg', srcset: set('coat-square', [540, 860], 'jpg'), sizes: 'calc(100vw - 3rem)' },
+    { type: 'image/webp', srcset: set('coat-portrait', [480, 680], 'webp') },
+    { type: 'image/jpeg', srcset: set('coat-portrait', [480, 680], 'jpg') },
   ],
 };
