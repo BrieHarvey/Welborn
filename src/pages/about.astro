@@ -211,6 +211,16 @@ const breadcrumbs = {
     width: 100%;
   }
 
+  /* The lab coat photo has a pale background, against which the frame's hairline
+     and dark backing showed as an uneven outline. Drop both for this photo. */
+  .page-hero__media :global(.frame__window) {
+    background: none;
+  }
+
+  .page-hero__media :global(.frame__window::after) {
+    content: none;
+  }
+
   @media (max-width: 62rem) {
     .page-hero__inner {
       grid-template-columns: 1fr;
