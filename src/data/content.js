@@ -57,6 +57,10 @@ export const credentials = {
 export const about = {
   eyebrow: 'Meet your surgeon',
   headline: 'Board-Certified Orthopaedic Surgeon',
+  // The homepage opens with this shorter form of the first paragraph below.
+  // The About page uses `paragraphs` as written, with his full name.
+  homeIntro:
+    'Dr. Welborn, MD is a private practice orthopaedic surgeon with more than 30 years of experience.',
   paragraphs: [
     'Dr. John Hearst Welborn, MD is a private practice orthopaedic surgeon with more than 30 years of experience.',
     'He treats a broad range of musculoskeletal conditions, from carpal tunnel syndrome and trigger finger to fractures, rotator cuff injuries, and conditions requiring joint replacement. His surgical experience spans fracture and ligament repair, minimally invasive arthroscopic procedures, and total joint replacement.',

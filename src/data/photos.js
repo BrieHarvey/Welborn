@@ -43,3 +43,22 @@ export const drWelbornPortrait = {
     { type: 'image/jpeg', srcset: set('portrait', PORTRAIT_WIDTHS, 'jpg') },
   ],
 };
+
+// The photograph in the homepage "Meet your surgeon" section. Separate files
+// from the portrait above, so the hero and About page are unaffected.
+// Cut from a 1448 x 1086 original: portrait x 55-924, square x 0-1086, both
+// full height, keeping his face and both hands in frame. Never upscaled.
+export const drWelbornOffice = {
+  alt: 'Dr. J. Hearst Welborn, MD, in blue scrubs at an imaging workstation showing X-rays of a foot',
+  src: '/images/dr-welborn-office-portrait-869.jpg',
+  width: 869,
+  height: 1086,
+  // This section's image column is capped at 26rem (416px) below desktop.
+  sizes: '(min-width: 62.0625rem) 480px, (min-width: 28.5rem) 416px, calc(100vw - 2.5rem)',
+  sources: [
+    { media: TABLET, type: 'image/webp', srcset: set('office-square', SQUARE_WIDTHS, 'webp'), sizes: '416px' },
+    { media: TABLET, type: 'image/jpeg', srcset: set('office-square', SQUARE_WIDTHS, 'jpg'), sizes: '416px' },
+    { type: 'image/webp', srcset: set('office-portrait', [480, 720, 869], 'webp') },
+    { type: 'image/jpeg', srcset: set('office-portrait', [480, 720, 869], 'jpg') },
+  ],
+};
