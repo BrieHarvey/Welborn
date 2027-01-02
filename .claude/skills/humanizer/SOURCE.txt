@@ -1,0 +1,5 @@
+humanizer
+Made by blader: https://github.com/blader/humanizer
+Version: 4440bf266fc1958ed52729e830c0c9139f6dbfc3
+Licence: MIT
+Listed at https://charliehills.ai/skills/blader/humanizer
